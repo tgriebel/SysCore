@@ -158,6 +158,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="bitArray.cpp" />
+    <ClCompile Include="log.cpp" />
     <ClCompile Include="serializer.cpp" />
     <ClCompile Include="SysCore.cpp" />
     <ClCompile Include="systemUtils.cpp" />
