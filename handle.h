@@ -11,7 +11,7 @@ template<typename T>
 class Handle
 {
 public:
-	static const T InvalidValue = ~0ull;
+	static const T InvalidValue = ~T( 0 );
 
 	Handle() = default;
 
