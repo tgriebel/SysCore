@@ -155,6 +155,7 @@
     <ClInclude Include="spinlock.h" />
     <ClInclude Include="systemUtils.h" />
     <ClInclude Include="timer.h" />
+    <ClInclude Include="timerTree.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="bitArray.cpp" />
@@ -163,6 +164,7 @@
     <ClCompile Include="SysCore.cpp" />
     <ClCompile Include="systemUtils.cpp" />
     <ClCompile Include="timer.cpp" />
+    <ClCompile Include="timerTree.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
