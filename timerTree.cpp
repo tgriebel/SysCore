@@ -1,15 +1,27 @@
 #include "timerTree.h"
+#include "common.h"
 
 #include <assert.h>
+#include <cstring>
 
 namespace SysCore
 {
 
-TimerTree::TimerTree( const timerPrecision_t precision )
+TimerTree::TimerTree( const timerPrecision_t precision, const double averageSmoothing )
 {
 	m_root.label = "Root";
 	m_current = &m_root;
 	m_precision = precision;
+	m_averageSmoothing = averageSmoothing;
+}
+
+
+uint64_t TimerTree::HashChildId( const uint64_t parentId, const std::string& label )
+{
+	std::vector<uint8_t> buffer( sizeof( uint64_t ) + label.size() );
+	memcpy( buffer.data(), &parentId, sizeof( uint64_t ) );
+	memcpy( buffer.data() + sizeof( uint64_t ), label.data(), label.size() );
+	return Hash( buffer.data(), buffer.size() );
 }
 
 
@@ -33,6 +45,7 @@ void TimerTree::Push( const std::string& label )
 	auto child = std::make_unique< Node >();
 	child->label = label;
 	child->parent = m_current;
+	child->id = HashChildId( m_current->id, label );
 
 	Node* childPtr = child.get();
 	m_current->children.push_back( std::move( child ) );
@@ -49,18 +62,23 @@ void TimerTree::Pop( const uint64_t elapsedTime )
 }
 
 
-void TimerTree::Snapshot( Node& node )
+void TimerTree::Snapshot( Node& node ) const
 {
 	node.totalElapsedInclusive = node.accumulatedElapsed;
 
 	uint64_t childTotal = 0;
-	for ( auto& child : node.children ) {
+	for ( auto& child : node.children )
+	{
 		Snapshot( *child );
 		childTotal += child->totalElapsedInclusive;
 	}
 
 	// Timers have small overhead. This prevents negative values for small timers
 	node.totalElapsedExclusive = ( childTotal < node.totalElapsedInclusive ) ? ( node.totalElapsedInclusive - childTotal ) : 0;
+
+	// Exponential moving average
+	node.averageElapsedInclusive += ( (double)node.totalElapsedInclusive - node.averageElapsedInclusive ) * m_averageSmoothing;
+	node.averageElapsedExclusive += ( (double)node.totalElapsedExclusive - node.averageElapsedExclusive ) * m_averageSmoothing;
 }
 
 
