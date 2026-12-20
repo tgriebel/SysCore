@@ -66,8 +66,15 @@ static std::atomic<bool>		s_pathChanged{ true };
 static logRecord_t& AssignSlot( logSlot_t*& outSlot )
 {
 	const uint64_t index = s_writeIndex.fetch_add( 1, std::memory_order_relaxed );
-	outSlot = &s_slots[ index % LogBufferCapacity ];
-	return outSlot->record;
+	logSlot_t* slot = &s_slots[ index % LogBufferCapacity ];
+
+	// If the ring buffer wrapped then wait to make sure the slot is clear
+	while ( slot->ready.load( std::memory_order_acquire ) ) {
+		std::this_thread::yield();
+	}
+
+	outSlot = slot;
+	return slot->record;
 }
 
 
