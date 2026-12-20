@@ -1,6 +1,9 @@
 #pragma once
 #include <mutex>
 
+namespace SysCore
+{
+
 class Mutex
 {
 public:
@@ -19,8 +22,11 @@ private:
 
 class ScopedMutex
 {
+private:
+	Mutex mutex;
+
 public:
-	ScopedMutex( Mutex& m ) : mutex( m )
+	ScopedMutex()
 	{
 		mutex.Lock();
 	}
@@ -33,7 +39,6 @@ public:
 
 	ScopedMutex( const ScopedMutex& ) = delete;
 	ScopedMutex& operator=( const ScopedMutex& ) = delete;
-
-private:
-	Mutex& mutex;
 };
+
+}

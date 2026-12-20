@@ -1,6 +1,9 @@
 #pragma once
 #include <atomic>
 
+namespace SysCore
+{
+
 class SpinLock
 {
 private:
@@ -17,10 +20,10 @@ public:
 	{
 		bool expected = false;
 		// Try to change the lock from `false` to `true`
-		while ( lock.compare_exchange_strong( expected, true ) == false )
+		while( lock.compare_exchange_strong( expected, true ) == false )
 		{
 			// `expected` is written to even on failure meaning that `lock` was `true` so `true` is written to `expected`
-			// Failing to reset to `false` means that the next loop itteration will think it owns the lock now
+			// Failing to reset to `false` means that the next loop iteration will think it owns the lock now
 			expected = false;
 		}
 	}
@@ -31,3 +34,5 @@ public:
 		lock.store( false );
 	}
 };
+
+}
