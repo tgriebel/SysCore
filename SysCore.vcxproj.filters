@@ -83,5 +83,8 @@
     <ClInclude Include="log.h">
       <Filter>Source Files</Filter>
     </ClInclude>
+    <ClInclude Include="concurrency.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
