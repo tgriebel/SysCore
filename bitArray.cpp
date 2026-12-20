@@ -18,7 +18,7 @@ void BitArray::Set( const uint32_t element )
 	}
 
 	const uint32_t bitNumber = element % BitsPerElement;
-	const ElementType bitMask = ( ElementType( 1 ) << bitNumber );
+	const uint64_t bitMask = ( uint64_t( 1 ) << bitNumber );
 
 	bits[ arrayElementIx ] = bits[ arrayElementIx ] | bitMask;
 }
@@ -28,7 +28,7 @@ void BitArray::Clear( const uint32_t element )
 {
 	const uint32_t arrayElementIx = element / BitsPerElement;
 	const uint32_t bitNumber = element % BitsPerElement;
-	const ElementType bitMask = ( ElementType( 1 ) << bitNumber );
+	const uint64_t bitMask = ( uint64_t( 1 ) << bitNumber );
 
 	if ( arrayElementIx < static_cast<uint32_t>( bits.size() ) ) {
 		bits[ arrayElementIx ] &= ~bitMask;
@@ -84,7 +84,7 @@ bool BitArray::IsSet( const uint32_t element ) const
 	}
 
 	const uint32_t bitNumber = element % BitsPerElement;
-	const ElementType bitMask = ( ElementType( 1 ) << bitNumber );
+	const uint64_t bitMask = ( uint64_t( 1 ) << bitNumber );
 
 	return ( bits[ arrayElementIx ] & bitMask ) != 0;
 }
