@@ -50,7 +50,7 @@ public:
 			newCount = N;
 		}
 		count = newCount;
-		return ( count == 0 ) ? elements[ 0 ] : elements[ count - 1 ];
+		return ( count == 0 ) ? trap : elements[ count - 1 ];
 	}
 
 
@@ -61,7 +61,7 @@ public:
 			newCount = N;
 		}
 		count = newCount;
-		return ( count == 0 ) ? elements[ 0 ] : elements[ count - 1 ];
+		return ( count == 0 ) ? trap : elements[ count - 1 ];
 	}
 
 
@@ -72,7 +72,7 @@ public:
 		} else {
 			count -= subCount;
 		}
-		return ( count == 0 ) ? elements[ 0 ] : elements[ count - 1 ];
+		return ( count == 0 ) ? trap : elements[ count - 1 ];
 	}
 
 
