@@ -1,9 +1,5 @@
 #pragma once
 
-
-
-#pragma once
-
 #include <assert.h>
 #include <cstdint>
 
@@ -27,5 +23,5 @@ public:
 		return ( count <= 0 );
 	}
 private:
-	int count; // Considered dead at 0
+	int32_t count; // Considered dead at 0
 };

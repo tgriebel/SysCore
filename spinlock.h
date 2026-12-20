@@ -1,26 +1,33 @@
 #pragma once
 #include <atomic>
-#include <chrono>
-#include <thread>
 
 class SpinLock
 {
+private:
+	std::atomic<bool> lock;
+
 public:
-	SpinLock() {
+
+	SpinLock()
+	{
 		lock.store( false );
 	}
 
-	void Lock() {
+	void Lock()
+	{
 		bool expected = false;
-		while ( lock.compare_exchange_strong( expected, true ) == false ) {
-			std::this_thread::sleep_for( std::chrono::seconds( 1 ) );
+		// Try to change the lock from `false` to `true`
+		while ( lock.compare_exchange_strong( expected, true ) == false )
+		{
+			// `expected` is written to even on failure meaning that `lock` was `true` so `true` is written to `expected`
+			// Failing to reset to `false` means that the next loop itteration will think it owns the lock now
+			expected = false;
 		}
 	}
-	void Unlock() {
-		if ( lock.load() ) {
-			lock.store( false );
-		}
+
+
+	void Unlock()
+	{
+		lock.store( false );
 	}
-private:
-	std::atomic<bool> lock;
 };
