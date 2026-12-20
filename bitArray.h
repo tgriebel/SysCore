@@ -84,7 +84,7 @@ public:
 	{
 		assert( element < NumBits );
 
-		const bitWord_t bitMask = ( bitWord_t( 1 ) << ( element % BitsPerElement ) );
+		const uint64_t bitMask = ( uint64_t( 1 ) << ( element % BitsPerElement ) );
 		bits[ element / BitsPerElement ].fetch_or( bitMask, std::memory_order_relaxed );
 	}
 
@@ -92,7 +92,7 @@ public:
 	{
 		assert( element < NumBits );
 
-		const bitWord_t bitMask = ( bitWord_t( 1 ) << ( element % BitsPerElement ) );
+		const uint64_t bitMask = ( uint64_t( 1 ) << ( element % BitsPerElement ) );
 		bits[ element / BitsPerElement ].fetch_and( ~bitMask, std::memory_order_relaxed );
 	}
 
@@ -137,7 +137,7 @@ public:
 		if ( element >= NumBits ) {
 			return false;
 		}
-		const bitWord_t bitMask = ( bitWord_t( 1 ) << ( element % BitsPerElement ) );
+		const uint64_t bitMask = ( uint64_t( 1 ) << ( element % BitsPerElement ) );
 		return ( bits[ element / BitsPerElement ].load( std::memory_order_relaxed ) & bitMask ) != 0;
 	}
 };
