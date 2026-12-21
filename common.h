@@ -79,6 +79,29 @@ inline void ClearFlags( enumType& flags0, const enumType flags )										\
 	flags0 = static_cast<enumType>( result );															\
 }
 
+
+#define DEFINE_ENUM_INDEX_OPERATORS( enumType, intType )												\
+inline enumType operator+( const enumType lhs, const enumType rhs )										\
+{																										\
+	return static_cast<enumType>( static_cast<intType>( lhs ) + static_cast<intType>( rhs ) );			\
+}																										\
+																										\
+inline bool operator==( const enumType lhs, const enumType rhs )										\
+{																										\
+	return static_cast<intType>( lhs ) == static_cast<intType>( rhs );									\
+}																										\
+																										\
+inline bool operator!=( const enumType lhs, const enumType rhs )										\
+{																										\
+	return static_cast<intType>( lhs ) != static_cast<intType>( rhs );									\
+}																										\
+																										\
+inline intType ToIndex( const enumType value )															\
+{																										\
+	return static_cast<intType>( value );																\
+}
+
+
 namespace SysCore
 {
 // Fowler-Noll-Vo Hash - fnv1a - 32bits
