@@ -41,4 +41,26 @@ public:
 	ScopedMutex& operator=( const ScopedMutex& ) = delete;
 };
 
+
+// Need to pass in Mutex so it's thread-shared
+class ScopedLock
+{
+private:
+	Mutex& mutex;
+
+public:
+	explicit ScopedLock( Mutex& m ) : mutex( m )
+	{
+		mutex.Lock();
+	}
+
+	~ScopedLock()
+	{
+		mutex.Unlock();
+	}
+
+	ScopedLock( const ScopedLock& ) = delete;
+	ScopedLock& operator=( const ScopedLock& ) = delete;
+};
+
 }
